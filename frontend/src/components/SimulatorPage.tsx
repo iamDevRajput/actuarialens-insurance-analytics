@@ -183,7 +183,7 @@ export const SimulatorPage: React.FC<SimulatorPageProps> = ({ baseYear, policyTy
 
           {/* Interactive Sliders + Outcome Table */}
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-            <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-5">
+            <div className="min-w-0 space-y-3 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-5">
               <h3 className="text-sm font-semibold text-slate-900">Policy-Type Intervention Levers</h3>
               {levers.map((lever) => (
                 <div key={lever.policy_type} className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5">
@@ -247,7 +247,7 @@ export const SimulatorPage: React.FC<SimulatorPageProps> = ({ baseYear, policyTy
               ))}
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-7">
+            <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-7">
               <h3 className="mb-3 text-sm font-semibold text-slate-900">
                 Projected Policy-Type Repricing Impact
               </h3>

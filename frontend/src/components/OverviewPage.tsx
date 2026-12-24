@@ -84,7 +84,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ data, selectedYear }
       {/* Main Charts Row */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Multi-Year Trend */}
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] lg:col-span-7">
+        <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] lg:col-span-7">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-semibold text-slate-900">
@@ -150,7 +150,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ data, selectedYear }
         </div>
 
         {/* Policy Type Loss Ratio */}
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] lg:col-span-5">
+        <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] lg:col-span-5">
           <div className="mb-4 flex items-center justify-between">
             <div>
               <h2 className="text-sm font-semibold text-slate-900">
@@ -216,7 +216,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ data, selectedYear }
       {/* Bottom Row: Vehicle Age + Business Type + YoY Table */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Vehicle Age Loss Ratio */}
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] lg:col-span-6">
+        <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] lg:col-span-6">
           <h2 className="text-sm font-semibold text-slate-900">
             Vehicle Age Risk Profile {selectedYear ? `(${selectedYear})` : "(All Years)"}
           </h2>
@@ -259,7 +259,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ data, selectedYear }
         </div>
 
         {/* Business Type & Policy Summary */}
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] lg:col-span-6">
+        <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] lg:col-span-6">
           <h2 className="text-sm font-semibold text-slate-900">
             Business Channel & Policy Action Summary
           </h2>

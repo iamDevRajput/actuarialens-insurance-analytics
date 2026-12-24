@@ -166,11 +166,11 @@ export function App() {
   const vehicleAgeBands = overview?.kpis.vehicle_age_bands ?? [];
 
   return (
-    <div className="min-h-screen bg-[#F7F8FA] text-slate-900">
+    <div className="min-h-screen overflow-x-hidden bg-[#F7F8FA] text-slate-900">
       {/* Top Bar */}
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex items-center gap-3 min-w-0">
+          <div className="flex items-center gap-3 min-w-0 overflow-hidden">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

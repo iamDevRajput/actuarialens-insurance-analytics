@@ -28,7 +28,7 @@ export const KpiCard: React.FC<KpiCardProps> = ({
       <span className="text-xs font-medium uppercase tracking-wider text-slate-500">{label}</span>
       {icon && <span className="text-slate-400">{icon}</span>}
     </div>
-    <div className="mt-2 flex items-baseline justify-between gap-2">
+    <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2">
       <span className="font-mono text-2xl font-semibold tracking-tight text-slate-900 tabular-nums">
         {value}
       </span>

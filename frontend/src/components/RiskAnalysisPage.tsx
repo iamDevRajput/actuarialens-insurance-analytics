@@ -45,7 +45,7 @@ export const RiskAnalysisPage: React.FC<RiskAnalysisPageProps> = ({
     <div className="space-y-6">
       {/* Frequency vs Severity Scatter */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] lg:col-span-7">
+        <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] lg:col-span-7">
           <div className="mb-4 flex flex-wrap items-start justify-between gap-2">
             <div>
               <h2 className="text-sm font-semibold text-slate-900">
@@ -124,7 +124,7 @@ export const RiskAnalysisPage: React.FC<RiskAnalysisPageProps> = ({
         </div>
 
         {/* Driver Age Risk Breakdown */}
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] lg:col-span-5">
+        <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] lg:col-span-5">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-semibold text-slate-900">Driver Age Band Analysis ({year})</h2>
