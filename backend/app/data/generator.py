@@ -223,8 +223,10 @@ def generate_portfolio_csv(output_path: Path, row_count: int = 60000, seed: int 
             bonus_score = rng.randint(1, 20)
 
             # Controlled raw anomalies to test Data Quality Audit & Staging Cleaning
-            vehicle_age_str = "NA" if idx in (105, 4210) else str(vehicle_age)
-            licence_age_str = "NA" if idx in (312, 5890) else str(age_driving_licence)
+            second_va_idx = min(4210, max(200, row_count - 150))
+            second_lic_idx = min(5890, max(400, row_count - 100))
+            vehicle_age_str = "NA" if idx in (105, second_va_idx) else str(vehicle_age)
+            licence_age_str = "NA" if idx in (312, second_lic_idx) else str(age_driving_licence)
             vehicle_value_str = "NA" if rng.random() < 0.0015 else str(vehicle_value_num)
             incurred_str = "6.53699316899292e-14" if idx == 777 else str(total_incurred)
             policy_type_str = f" {policy_type} " if idx % 1500 == 0 else policy_type

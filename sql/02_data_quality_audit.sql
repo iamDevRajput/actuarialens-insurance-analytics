@@ -13,7 +13,7 @@ SELECT
     SUM(CASE WHEN UPPER(TRIM(vehicle_age)) = 'NA' OR NULLIF(TRIM(vehicle_age), '') IS NULL THEN 1 ELSE 0 END) AS na_or_missing_vehicle_age,
     SUM(CASE WHEN UPPER(TRIM(age_driving_licence)) = 'NA' OR NULLIF(TRIM(age_driving_licence), '') IS NULL THEN 1 ELSE 0 END) AS na_or_missing_licence_age,
     SUM(CASE WHEN UPPER(TRIM(vehicle_value)) = 'NA' OR NULLIF(TRIM(vehicle_value), '') IS NULL THEN 1 ELSE 0 END) AS na_or_missing_vehicle_value,
-    SUM(CASE WHEN TRY_CAST(total_incurred AS DOUBLE) IS NOT NULL AND TRY_CAST(total_incurred AS DECIMAL(18,4)) IS NULL THEN 1 ELSE 0 END) AS scientific_notation_incurred,
+    SUM(CASE WHEN (LOWER(TRIM(total_incurred)) LIKE '%e-%' OR LOWER(TRIM(total_incurred)) LIKE '%e+%') AND TRY_CAST(total_incurred AS DOUBLE) IS NOT NULL THEN 1 ELSE 0 END) AS scientific_notation_incurred,
     SUM(CASE WHEN TRY_CAST(driver_age AS INTEGER) < 16 OR TRY_CAST(driver_age AS INTEGER) > 100 THEN 1 ELSE 0 END) AS invalid_driver_age,
     SUM(CASE WHEN TRY_CAST(total_premium AS DOUBLE) <= 0 THEN 1 ELSE 0 END) AS non_positive_premium,
     SUM(CASE WHEN TRY_CAST(total_exposure AS DOUBLE) <= 0 THEN 1 ELSE 0 END) AS non_positive_exposure,
