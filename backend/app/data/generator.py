@@ -61,11 +61,11 @@ class PolicyProfile:
 
 
 POLICY_PROFILES: Dict[str, PolicyProfile] = {
-    "CC": PolicyProfile(weight=0.569, base_prem_per_exp=330.0, base_freq=0.213, base_sev=1018.0),
-    "COMP_E": PolicyProfile(weight=0.272, base_prem_per_exp=530.0, base_freq=0.415, base_sev=1006.0),
-    "TPG": PolicyProfile(weight=0.094, base_prem_per_exp=305.0, base_freq=0.201, base_sev=1144.0),
-    "COMP_N": PolicyProfile(weight=0.048, base_prem_per_exp=830.0, base_freq=1.140, base_sev=732.0),
-    "TP": PolicyProfile(weight=0.017, base_prem_per_exp=255.0, base_freq=0.147, base_sev=1118.0),
+    "CC": PolicyProfile(weight=0.569, base_prem_per_exp=336.0, base_freq=0.205, base_sev=1015.0),
+    "COMP_E": PolicyProfile(weight=0.272, base_prem_per_exp=535.0, base_freq=0.390, base_sev=1005.0),
+    "TPG": PolicyProfile(weight=0.094, base_prem_per_exp=310.0, base_freq=0.195, base_sev=1140.0),
+    "COMP_N": PolicyProfile(weight=0.048, base_prem_per_exp=835.0, base_freq=1.060, base_sev=730.0),
+    "TP": PolicyProfile(weight=0.017, base_prem_per_exp=262.0, base_freq=0.145, base_sev=1115.0),
 }
 
 YEAR_WEIGHTS: Dict[int, float] = {
@@ -154,36 +154,40 @@ def generate_portfolio_csv(output_path: Path, row_count: int = 60000, seed: int 
             exposure = round(min(1.0, max(0.12, rng.betavariate(4.2, 1.4))), 6)
 
             # Year-over-year rate softening + inflation drift
-            rate_factor = {2022: 1.07, 2023: 1.02, 2024: 0.96}[year]
-            biz_rate_factor = 1.03 if business_type == "P" else 0.97
+            rate_factor = {2022: 1.05, 2023: 1.02, 2024: 0.99}[year]
+            biz_rate_factor = 1.02 if business_type == "P" else 0.99
             prem_noise = rng.uniform(0.88, 1.14)
             total_premium = round(profile.base_prem_per_exp * rate_factor * biz_rate_factor * exposure * prem_noise, 4)
 
             # Frequency & severity modifiers capturing real underwriting deterioration
-            freq_mult = {2022: 0.94, 2023: 1.00, 2024: 1.05}[year]
-            sev_mult = {2022: 0.95, 2023: 0.99, 2024: 1.04}[year]
+            freq_mult = {2022: 0.96, 2023: 0.98, 2024: 1.02}[year]
+            sev_mult = {2022: 0.97, 2023: 0.99, 2024: 1.01}[year]
 
             if policy_type == "COMP_N":
-                freq_mult *= {2022: 0.74, 2023: 0.95, 2024: 1.08}[year]
+                freq_mult *= {2022: 0.78, 2023: 0.96, 2024: 1.06}[year]
                 if business_type == "P":
-                    freq_mult *= 1.10
+                    freq_mult *= 1.06
                 if 11 <= vehicle_age <= 15:
-                    freq_mult *= 1.24
+                    freq_mult *= 1.18
                 elif vehicle_age >= 16:
-                    freq_mult *= 1.03
+                    freq_mult *= 0.96
                 elif vehicle_age <= 2:
-                    freq_mult *= 1.45
+                    freq_mult *= 1.35
             elif policy_type == "COMP_E":
-                freq_mult *= {2022: 0.88, 2023: 0.97, 2024: 1.08}[year]
+                freq_mult *= {2022: 0.88, 2023: 0.95, 2024: 1.03}[year]
                 if business_type == "NB":
-                    sev_mult *= 1.04
+                    sev_mult *= 1.03
             elif policy_type == "TPG":
-                freq_mult *= {2022: 0.84, 2023: 0.95, 2024: 1.08}[year]
+                freq_mult *= {2022: 0.84, 2023: 0.93, 2024: 1.02}[year]
+            elif policy_type == "CC":
+                freq_mult *= {2022: 0.97, 2023: 0.98, 2024: 1.02}[year]
+            elif policy_type == "TP":
+                freq_mult *= {2022: 0.95, 2023: 0.97, 2024: 0.98}[year]
 
             if driver_age < 25:
-                freq_mult *= 1.18
+                freq_mult *= 1.12
             elif 25 <= driver_age <= 34:
-                freq_mult *= 1.07
+                freq_mult *= 1.04
 
             expected_claims = profile.base_freq * freq_mult * exposure
             total_claims = _poisson(rng, expected_claims)
