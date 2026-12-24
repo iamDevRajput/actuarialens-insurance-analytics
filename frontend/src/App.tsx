@@ -44,9 +44,23 @@ const NAV_ITEMS: Array<{ id: ActiveTab; label: string; shortLabel: string; icon:
   { id: "pipeline", label: "Data Quality & SQL", shortLabel: "Pipeline", icon: <Database className="h-4 w-4" /> },
 ];
 
+const VALID_TABS: ActiveTab[] = ["overview", "risk", "actions", "simulator", "pipeline"];
+
+function getInitialTab(): ActiveTab {
+  const param = new URLSearchParams(window.location.search).get("tab") as ActiveTab | null;
+  return param && VALID_TABS.includes(param) ? param : "overview";
+}
+
 export function App() {
-  const [activeTab, setActiveTab] = useState<ActiveTab>("overview");
+  const [activeTab, setActiveTab] = useState<ActiveTab>(getInitialTab);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const selectTab = useCallback((tab: ActiveTab) => {
+    setActiveTab(tab);
+    const url = new URL(window.location.href);
+    url.searchParams.set("tab", tab);
+    window.history.replaceState({}, "", url.toString());
+  }, []);
 
   // Global Filters
   const [selectedYear, setSelectedYear] = useState<number | null>(null);
@@ -241,7 +255,7 @@ export function App() {
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setActiveTab(item.id)}
+                  onClick={() => selectTab(item.id)}
                   aria-current={active ? "page" : undefined}
                   className={`inline-flex items-center gap-2 border-b-2 px-4 py-2.5 text-xs font-semibold transition ${
                     active
@@ -268,7 +282,7 @@ export function App() {
                     key={item.id}
                     type="button"
                     onClick={() => {
-                      setActiveTab(item.id);
+                      selectTab(item.id);
                       setMobileMenuOpen(false);
                     }}
                     className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-semibold ${
