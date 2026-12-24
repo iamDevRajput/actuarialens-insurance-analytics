@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Local database & generated data artifacts
+*.duckdb
+*.duckdb.wal
+backend/data/*.csv
+!backend/data/.gitkeep
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# OS & IDE
+.DS_Store
+.vscode/
+.idea/
+*.swp
