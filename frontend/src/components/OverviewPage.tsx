@@ -132,8 +132,8 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ data, selectedYear }
                   }}
                 />
                 <ReferenceLine yAxisId="right" y={72} stroke="#F59E0B" strokeDasharray="4 4" />
-                <Bar yAxisId="left" dataKey="total_premium" name="Earned Premium" fill="#1D4ED8" radius={[4, 4, 0, 0]} barSize={32} />
-                <Bar yAxisId="left" dataKey="total_incurred" name="Incurred Claims" fill="#0F172A" radius={[4, 4, 0, 0]} barSize={32} />
+                <Bar yAxisId="left" dataKey="total_premium" name="Earned Premium" fill="#1D4ED8" radius={[4, 4, 0, 0]} barSize={32} isAnimationActive={false} />
+                <Bar yAxisId="left" dataKey="total_incurred" name="Incurred Claims" fill="#0F172A" radius={[4, 4, 0, 0]} barSize={32} isAnimationActive={false} />
                 <Line
                   yAxisId="right"
                   type="monotone"
@@ -142,6 +142,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ data, selectedYear }
                   stroke="#E11D48"
                   strokeWidth={2.5}
                   dot={{ r: 4, fill: "#E11D48", strokeWidth: 2, stroke: "#fff" }}
+                  isAnimationActive={false}
                 />
               </ComposedChart>
             </ResponsiveContainer>
@@ -190,7 +191,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ data, selectedYear }
                 />
                 <ReferenceLine x={100} stroke="#BE123C" strokeDasharray="4 4" />
                 <ReferenceLine x={72} stroke="#D97706" strokeDasharray="3 3" />
-                <Bar dataKey="loss_ratio_pct" radius={[0, 5, 5, 0]} barSize={22}>
+                <Bar dataKey="loss_ratio_pct" radius={[0, 5, 5, 0]} barSize={22} isAnimationActive={false}>
                   {policy_type_breakdown.map((entry) => (
                     <Cell
                       key={entry.policy_type}

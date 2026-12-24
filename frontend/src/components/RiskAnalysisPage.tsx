@@ -95,7 +95,7 @@ export const RiskAnalysisPage: React.FC<RiskAnalysisPageProps> = ({
                     );
                   }}
                 />
-                <Scatter data={policy_type_scatter}>
+                <Scatter data={policy_type_scatter} isAnimationActive={false}>
                   {policy_type_scatter.map((entry) => (
                     <Cell
                       key={entry.policy_type}
