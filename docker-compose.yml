@@ -1,0 +1,20 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      PORTFOLIO_ROW_COUNT: "60000"
+      DUCKDB_PATH: "/app/backend/data/actuarialens.duckdb"
+      CORS_ORIGINS: "http://localhost:5173,http://localhost:8080"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
